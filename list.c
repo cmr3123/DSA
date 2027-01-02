@@ -49,6 +49,23 @@ void insert_e(student_t *s) {
 
 }
 
+void insert_s(student_t *s) {
+
+  printf("Inserting %p \n",s);
+  if (start==NULL || s->age < start->age) {
+    s->next=start;
+    start=s;
+  } else {
+   student_t *p1 = start,*p2=NULL;
+
+   while (p1->next != NULL && p1->next->age < s->age ) {
+      p1=p1->next;
+   }
+   s->next=p1->next;
+   p1->next=s;
+  }
+}
+
 void traverse(student_t *start) {
 
   student_t *curr = start;
